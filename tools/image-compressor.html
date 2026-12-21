@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor — Free Online Tool | MultiTools Hub</title>
+<meta name="description" content="Compress images to a smaller file size with a quality slider. Free image compressor by Unique Bengal, works on mobile, no sign-up.">
+<link rel="canonical" href="https://tools.uniquebengal.com/tools/image-compressor.html">
+<meta property="og:title" content="Image Compressor — Free Online Tool | MultiTools Hub"><meta property="og:description" content="Compress images to a smaller file size with a quality slider. Free image compressor by Unique Bengal, works on mobile, no sign-up.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tools.uniquebengal.com/tools/image-compressor.html">
+<meta property="og:image" content="https://tools.uniquebengal.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Google AdSense Auto Ads: after approval, paste your Publisher ID into assets/config.js (ADSENSE_PUBLISHER_ID). Do not paste fake IDs. -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Compressor", "description": "Compress images to a smaller file size with a quality slider.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Image Compressor free to use?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Image Compressor is completely free, with no sign-up, no watermark and no daily limit from our side."}}, {"@type": "Question", "name": "Is my data uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. After the page loads, processing happens in your browser on your own device. We do not store the text or files you process."}}, {"@type": "Question", "name": "Can I use Image Compressor on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the page is fully responsive. It works in modern mobile browsers such as Chrome, Safari and Firefox."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.uniquebengal.com/"}, {"@type": "ListItem", "position": 2, "name": "Image Tools", "item": "https://tools.uniquebengal.com/#tools"}, {"@type": "ListItem", "position": 3, "name": "Image Compressor"}]}]</script></head><body><header class="site-header"><div class="container navwrap">
+<a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="MultiTools Hub logo" width="34" height="34"> MultiTools Hub</a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../articles/index.html">Guides</a><a href="../about.html">About</a><a href="../contact.html">Contact</a>
+<button id="themeBtn" class="btn btn-outline-secondary btn-sm" type="button">Dark</button></nav></div></header>
+<main class="container py-4">
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li><a href="../index.html">Home</a></li><li><a href="../index.html#tools">Image Tools</a></li><li aria-current="page">Image Compressor</li></ol></nav>
+<div class="layout"><div>
+<section class="tool-shell" data-tool="image-compressor"><h1>🗜️ Image Compressor</h1><p class="muted">Compress images to a smaller file size with a quality slider.</p>
+<input id="file" type="file" class="form-control" accept="image/*"><label class="form-label mt-3">Quality: <span id="qv">70</span>%</label><input id="q" type="range" class="form-range" min="5" max="95" value="70" oninput="qv.textContent=this.value">
+<img id="prev" class="img-fluid rounded mt-3" style="display:none;max-height:320px">
+<div class="mt-3"><button class="btn btn-primary" onclick="processImg()">Process Image</button>
+<button class="btn btn-success" id="dlBtn" style="display:none" onclick="download(resultUrl,'image-compressor.png')">Download Result</button></div>
+<div id="info" class="mt-2 text-muted"></div>
+<textarea id="b64" class="form-control mt-3" rows="5" style="display:none" readonly></textarea>
+<button class="btn btn-outline-primary mt-2" id="copyB64" style="display:none" onclick="copyText('b64')">Copy Base64</button></section>
+<!-- ADSENSE AD SLOT: real ad code is injected by assets/app.js only when ADSENSE_PUBLISHER_ID is set in assets/config.js --><div class="ad-slot" data-ad-slot aria-hidden="true"></div>
+<section class="tool-shell mt-4"><h2>How to use Image Compressor</h2><ol><li>Choose the file you want to process with Image Compressor using the file picker above.</li><li>Adjust any options shown, such as size, quality or format, to match what you need.</li><li>Press the action button and wait a moment while your browser does the work.</li><li>Preview the result, then download it. If it is not right, change the options and run it again.</li></ol>
+<h2>About this tool</h2><p>Compress images to a smaller file size with a quality slider. Image Compressor is part of our free image tools collection for working with photos, screenshots and graphics for websites, documents and social posts. It is designed for students, office workers, small business owners and creators who need a quick answer without installing software or creating an account. The page works on phones, tablets and desktop computers, and the result appears as soon as you press the button.</p><p>Most of this tool runs directly in your browser, which keeps it fast and private. Your image stays on your device while it is processed in the browser, so private photos are not uploaded to a server. If you use this tool often, bookmark the page — related tools are linked below so you can finish the whole job in one place. Found a mistake or want a new option added? Tell us through the <a href="../contact.html">contact page</a> and we will review it.</p>
+<h2>Frequently asked questions</h2><h3>Is Image Compressor free to use?</h3><p>Yes. Image Compressor is completely free, with no sign-up, no watermark and no daily limit from our side.</p><h3>Is my data uploaded to a server?</h3><p>No. After the page loads, processing happens in your browser on your own device. We do not store the text or files you process.</p><h3>Can I use Image Compressor on my phone?</h3><p>Yes, the page is fully responsive. It works in modern mobile browsers such as Chrome, Safari and Firefox.</p>
+</section></div>
+<aside><div class="tool-shell"><h2 class="h5">Tool categories</h2><ul class="plain"><li><a href="../index.html#tools">Image Tools</a></li><li><a href="../index.html#tools">SEO Tools</a></li><li><a href="../index.html#tools">Text Tools</a></li><li><a href="../index.html#tools">Developer Tools</a></li><li><a href="../index.html#tools">Math &amp; Calculators</a></li><li><a href="../index.html#tools">Unit Converters</a></li><li><a href="../index.html#tools">Security &amp; Encryption</a></li><li><a href="../index.html#tools">Social Media Tools</a></li><li><a href="../index.html#tools">Miscellaneous Tools</a></li></ul>
+<h2 class="h5">Helpful guides</h2><ul class="plain"><li><a href="../articles/index.html">All guides &amp; articles</a></li><li><a href="../articles/online-privacy-guide.html">Staying private with online tools</a></li></ul></div><!-- ADSENSE AD SLOT: real ad code is injected by assets/app.js only when ADSENSE_PUBLISHER_ID is set in assets/config.js --><div class="ad-slot" data-ad-slot aria-hidden="true"></div></aside></div>
+<h2 class="cat-title">Related Image Tools</h2><div class="grid"><div class="tool-col" data-cat="Image Tools" data-slug="image-to-png" data-name="image to png converter convert jpg, webp, gif or bmp images to png in your browser.">
+<a class="tool-card" href="../tools/image-to-png.html"><div class="tool-icon" aria-hidden="true">🖼️</div><h3>Image to PNG Converter</h3><p>Convert JPG, WebP, GIF or BMP images to PNG in your browser.</p></a></div><div class="tool-col" data-cat="Image Tools" data-slug="image-to-jpg" data-name="image to jpg converter convert png, webp or gif images to jpg with quality control.">
+<a class="tool-card" href="../tools/image-to-jpg.html"><div class="tool-icon" aria-hidden="true">📷</div><h3>Image to JPG Converter</h3><p>Convert PNG, WebP or GIF images to JPG with quality control.</p></a></div><div class="tool-col" data-cat="Image Tools" data-slug="image-resizer" data-name="image resizer resize any image to exact width and height pixels.">
+<a class="tool-card" href="../tools/image-resizer.html"><div class="tool-icon" aria-hidden="true">↔️</div><h3>Image Resizer</h3><p>Resize any image to exact width and height pixels.</p></a></div><div class="tool-col" data-cat="Image Tools" data-slug="image-cropper" data-name="image cropper crop an image using position and size percentages.">
+<a class="tool-card" href="../tools/image-cropper.html"><div class="tool-icon" aria-hidden="true">✂️</div><h3>Image Cropper</h3><p>Crop an image using position and size percentages.</p></a></div></div>
+</main><script>var img=new Image(),resultUrl='';
+file.onchange=()=>{if(!file.files[0])return;img.onload=()=>{prev.src=img.src;prev.style.display='block';
+info.textContent='Original: '+img.width+'×'+img.height+' px · '+(file.files[0].size/1024).toFixed(1)+' KB';
+const wEl=document.getElementById('w');if(wEl){wEl.value=img.width;document.getElementById('h').value=img.height}};img.src=URL.createObjectURL(file.files[0])};
+function processImg(){if(!img.width)return toast('Choose an image first');
+const cv=document.createElement('canvas');const mode='compress';let sx=0,sy=0,sw=img.width,sh=img.height,dw=img.width,dh=img.height;
+if(mode==='resize'){dw=+w.value;dh=+h.value}
+if(mode==='crop'){sx=img.width*cx.value/100;sy=img.height*cy.value/100;sw=img.width*cw.value/100;sh=img.height*ch.value/100;dw=sw;dh=sh}
+cv.width=dw;cv.height=dh;const x=cv.getContext('2d');
+if('image/png'==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,dw,dh)}
+x.drawImage(img,sx,sy,sw,sh,0,0,dw,dh);
+const qEl=document.getElementById('q');const quality=qEl?qEl.value/100:0.92;
+resultUrl=cv.toDataURL('image/png',quality);
+prev.src=resultUrl;dlBtn.style.display='inline-block';
+info.textContent='Result: '+dw+'×'+dh+' px · approx '+Math.round(resultUrl.length*3/4/1024)+' KB';
+if(mode==='base64'){b64.style.display='block';b64.value=resultUrl;copyB64.style.display='inline-block'}}
+</script><footer><div class="container footgrid">
+<div><h2 class="h5">MultiTools Hub</h2><p>100 free online tools by Unique Bengal — image, SEO, text, developer, calculator and converter tools. Fast, private, no sign-up.</p></div>
+<div><h2 class="h6">Explore</h2><p><a href="../index.html">All Tools</a><br><a href="../articles/index.html">Guides &amp; Articles</a><br><a href="../about.html">About Us</a><br><a href="../contact.html">Contact Us</a></p></div>
+<div><h2 class="h6">Legal</h2><p><a href="../privacy.html">Privacy Policy</a><br><a href="../terms.html">Terms of Use</a><br><a href="../disclaimer.html">Disclaimer</a><br><a href="../cookie-policy.html">Cookie Policy</a></p></div>
+<div><h2 class="h6">Contact</h2><p>Unique Bengal<br>Diamond Harbour, West Bengal, India<br><a href="mailto:sujanpurkait20@gmail.com">sujanpurkait20@gmail.com</a><br><a href="tel:+917699180847">+91 7699180847</a></p></div>
+</div><div class="container copyright">© 2026 Unique Bengal. All rights reserved.</div></footer>
+<script src="../assets/config.js"></script><script src="../assets/app.js"></script></body></html>

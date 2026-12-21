@@ -1,0 +1,36 @@
+function copyText(id){var e=document.getElementById(id);if(!e)return;e.select&&e.select();if(navigator.clipboard)navigator.clipboard.writeText(e.value||e.innerText);else document.execCommand('copy');}
+function download(url,name){var a=document.createElement('a');a.href=url;a.download=name||'download.txt';document.body.appendChild(a);a.click();a.remove();}
+(function(){
+  var saved=localStorage.getItem('mt-theme');if(saved==='dark')document.body.classList.add('dark');
+  var btn=document.getElementById('themeBtn');
+  function label(){if(btn)btn.textContent=document.body.classList.contains('dark')?'Light':'Dark';}label();
+  if(btn)btn.onclick=function(){document.body.classList.toggle('dark');localStorage.setItem('mt-theme',document.body.classList.contains('dark')?'dark':'light');label();};
+  // Admin-managed visibility (this browser only; see admin.html)
+  try{var disabled=JSON.parse(localStorage.getItem('mt-disabled-tools')||'[]');
+    document.querySelectorAll('.tool-col[data-slug]').forEach(function(c){if(disabled.indexOf(c.dataset.slug)>-1)c.style.display='none';});
+    var shell=document.querySelector('[data-tool]');
+    if(shell&&disabled.indexOf(shell.dataset.tool)>-1){shell.innerHTML='<h1>Tool temporarily unavailable</h1><p>This tool is switched off by the site admin. Please try another tool from the <a href="../index.html">home page</a>.</p>';}
+  }catch(e){}
+  // Search + category filter (home)
+  var search=document.getElementById('toolSearch'),filter='All';
+  function apply(){var q=search?search.value.toLowerCase():'';var any=false;
+    document.querySelectorAll('.tool-col[data-cat]').forEach(function(c){
+      var show=(filter==='All'||c.dataset.cat===filter)&&(!q||c.dataset.name.indexOf(q)>-1);
+      if(c.style.display==='none'&&disabled&&disabled.indexOf(c.dataset.slug)>-1)show=false;
+      c.style.display=show?'':'none';if(show)any=true;});
+    document.querySelectorAll('.cat-section').forEach(function(s){var vis=[].some.call(s.querySelectorAll('.tool-col'),function(c){return c.style.display!=='none'});s.style.display=vis?'':'none';});
+    var nr=document.getElementById('noResult');if(nr)nr.style.display=any?'none':'block';}
+  if(search)search.addEventListener('input',apply);
+  document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.className='btn btn-outline-primary chip';});
+    b.className='btn btn-primary chip';apply();};});
+  // AdSense: load only with a real Publisher ID from config.js or admin settings
+  var pub=(window.SITE_CONFIG&&window.SITE_CONFIG.ADSENSE_PUBLISHER_ID)||localStorage.getItem('mt-adsense-id')||'';
+  if(/^ca-pub-\d+$/.test(pub)){
+    var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';
+    s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+pub;document.head.appendChild(s);
+    document.querySelectorAll('[data-ad-slot]').forEach(function(slot){
+      slot.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+pub+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      (window.adsbygoogle=window.adsbygoogle||[]).push({});});
+  }
+})();

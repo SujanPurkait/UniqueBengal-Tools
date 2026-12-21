@@ -1,0 +1,31 @@
+<p>If you work with websites, apps or data of any kind, you will meet JSON sooner or later. JSON, short for JavaScript Object Notation, is a lightweight text format for storing and exchanging structured data. APIs use it to send responses, configuration files use it for settings, and developers use it to pass information between a browser and a server. The good news is that JSON is designed to be readable by humans as well as machines, and the basic rules fit on one page.</p>
+
+<h2>The Building Blocks of JSON</h2>
+<p>A JSON document is built from a small set of value types. Objects hold key and value pairs inside curly braces, like {"name": "Asha", "age": 30}. Arrays hold ordered lists inside square brackets, like ["red", "green", "blue"]. Values can be strings in double quotes, numbers, the booleans true and false, or null, which represents an intentionally empty value. Objects and arrays can nest inside each other, so a single document can describe anything from a simple settings file to a complete product catalogue with categories, prices and stock levels.</p>
+
+<h2>The Rules That Trip Up Beginners</h2>
+<p>JSON is stricter than the JavaScript it resembles, and most beginner errors come from a handful of rules:</p>
+<ul>
+<li>Keys must always be wrapped in double quotes. Single quotes are not allowed anywhere in JSON.</li>
+<li>Strings must use double quotes too, and special characters inside them need escaping with a backslash.</li>
+<li>There must be no trailing comma after the last item in an object or array.</li>
+<li>Comments are not permitted. If you need notes, keep them in a separate document.</li>
+<li>Numbers cannot have leading zeros, and values like NaN or Infinity are not valid JSON.</li>
+<li>True, false and null are written in lower case.</li>
+</ul>
+<p>Breaking any of these rules makes the whole document invalid, and most parsers will refuse to read it at all rather than guessing what you meant. That strictness is actually helpful: errors surface immediately instead of silently corrupting data later.</p>
+
+<h2>Formatting: Making JSON Readable</h2>
+<p>JSON does not care about whitespace. A document can arrive as one long unbroken line, which machines read happily but humans find almost impossible to scan. Formatting, sometimes called pretty-printing, adds line breaks and indentation so the structure becomes visible: each key on its own line, nested objects indented further. Minifying does the opposite, stripping whitespace to make the file smaller for sending over a network. Both versions contain exactly the same data. When you receive a dense block of JSON from an API and need to understand it, paste it into our <a href="../tools/json-formatter.html">free JSON formatter</a> to spread it out neatly, and use the minify option when you need it compact again.</p>
+
+<h2>Validating: Finding Errors Fast</h2>
+<p>Validation means checking that a document follows the JSON rules. A good validator does more than say pass or fail: it points to the line and character where parsing broke down, which is usually where a comma is missing, a quote is unclosed, or a bracket does not match its partner. When you get an error, look slightly before the reported position, because parsers often notice the problem one token after it actually happened. Fixing JSON is mostly a matter of patience: check that every opening brace and bracket has a closing partner, every string is closed, and commas sit between items rather than after the final one.</p>
+
+<h2>Converting Between JSON and Other Formats</h2>
+<p>Data rarely stays in one format forever. Spreadsheets and reports often arrive as CSV, a simple format of rows and comma-separated columns, while web applications prefer JSON. Converting CSV to JSON turns each row into an object, using the header row as the keys, which makes the data ready to load into a program or send to an API. Our <a href="../tools/csv-to-json-converter.html">CSV to JSON converter</a> handles this in the browser: paste or upload your CSV, and copy out clean JSON. Watch out for common conversion pitfalls: numbers and dates may arrive as strings, empty cells become empty strings or null depending on settings, and duplicate column names can overwrite each other. A quick visual check of the output before using it saves debugging time later.</p>
+
+<h2>Working With JSON Safely</h2>
+<p>Because JSON is just text, it is tempting to paste real data into any online tool. Be thoughtful about what you share. API responses can contain access tokens, email addresses, order details or other private information, and once data is sent to a server you cannot take it back. Prefer tools that process data locally in your browser, remove secrets before formatting sample data, and never paste production credentials into a website you do not trust. For everyday development work, made-up sample data usually demonstrates the same structure without the risk.</p>
+
+<h2>The Bottom Line</h2>
+<p>JSON earns its popularity by being simple: objects, arrays, strings, numbers, booleans and null, combined under a short list of strict rules. Learn those rules, format documents so you can actually read them, validate early when something breaks, and convert thoughtfully between JSON and formats like CSV. With those habits, JSON stops being a wall of brackets and becomes what it was designed to be — a clear, portable way to describe data anywhere.</p>
