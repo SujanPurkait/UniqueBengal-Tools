@@ -33,4 +33,18 @@ function download(url,name){var a=document.createElement('a');a.href=url;a.downl
       slot.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+pub+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
       (window.adsbygoogle=window.adsbygoogle||[]).push({});});
   }
+})();// Cookie consent banner (AdSense/EEA consent note: choice stored locally;
+// when AdSense is enabled, pair this with Google's certified CMP / Privacy
+// & messaging consent form for EEA/UK/CH traffic as Google requires.)
+(function(){
+  try{
+    if(localStorage.getItem('mt-cookie-consent'))return;
+    var p=(location.pathname.indexOf('/tools/')>-1||location.pathname.indexOf('/articles/')>-1)?'../':'';
+    var bar=document.createElement('div');bar.id='cookieConsent';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookie consent');
+    bar.innerHTML='<p>We use cookies to run this site, remember your settings and, once advertising is enabled, show ads through Google AdSense. See our <a href="'+p+'privacy.html">Privacy Policy</a> and <a href="'+p+'cookie-policy.html">Cookie Policy</a>.</p><div class="cookie-btns"><button type="button" id="cookieAccept" class="btn btn-primary btn-sm">Accept</button><button type="button" id="cookieDecline" class="btn btn-outline-secondary btn-sm">Decline</button></div>';
+    document.body.appendChild(bar);
+    function choose(v){localStorage.setItem('mt-cookie-consent',v);bar.remove();}
+    document.getElementById('cookieAccept').onclick=function(){choose('accepted');};
+    document.getElementById('cookieDecline').onclick=function(){choose('declined');};
+  }catch(e){}
 })();
