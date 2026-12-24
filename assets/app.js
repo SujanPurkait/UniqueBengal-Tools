@@ -65,3 +65,36 @@ function download(url,name){var a=document.createElement('a');a.href=url;a.downl
     else document.body.appendChild(wrap);
   }catch(e){}
 })();
+
+// Adsterra Popunder + Social Bar (sitewide)
+(function(){
+  try{
+    ['https://bauval.org/5/daefdc7bcfba4f8e3c0d9a0c3c8ab1ad',
+     'https://bauval.org/8a/7b/9f/8a7b9f3a5c2d1e0f6b4a8c9d2e5f7a1b.js'].forEach(function(src){
+      if(document.querySelector('script[src="'+src+'"]'))return;
+      var sc=document.createElement('script');sc.type='text/javascript';sc.src=src;
+      document.body.appendChild(sc);
+    });
+  }catch(e){}
+})();
+// Adsterra Native + 728x90 banner on tool/article pages (index.html has them inline)
+(function(){
+  try{
+    if(document.getElementById('container-cce0a1ef1a6b9ad5e8e9e1a5a9c0b5e5'))return;
+    var footer=document.querySelector('footer');
+    var wrap=document.createElement('div');
+    wrap.style.cssText='text-align:center;margin:24px auto;max-width:100%;overflow:hidden';
+    var nat=document.createElement('div');nat.id='container-cce0a1ef1a6b9ad5e8e9e1a5a9c0b5e5';
+    var nsc=document.createElement('script');nsc.async=true;
+    nsc.setAttribute('data-cfasync','false');
+    nsc.src='https://bauval.org/22/cce0a1ef1a6b9ad5e8e9e1a5a9c0b5e5';
+    wrap.appendChild(nsc);wrap.appendChild(nat);
+    var fr=document.createElement('iframe');
+    fr.width='728';fr.height='90';fr.frameBorder='0';fr.scrolling='no';
+    fr.style.cssText='max-width:100%;border:0;display:block;margin:24px auto';
+    fr.srcdoc='<script type="text/javascript">atOptions={\'key\':\'576b3a8ee30f11e5da2cf746677d8bfa\',\'format\':\'iframe\',\'height\':90,\'width\':728,\'params\':{}};<\/script><script type="text/javascript" src="https://bauval.org/22/576b3a8ee30f11e5da2cf746677d8bfa"><\/script>';
+    wrap.appendChild(fr);
+    if(footer&&footer.parentNode)footer.parentNode.insertBefore(wrap,footer);
+    else document.body.appendChild(wrap);
+  }catch(e){}
+})();
