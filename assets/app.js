@@ -48,3 +48,20 @@ function download(url,name){var a=document.createElement('a');a.href=url;a.downl
     document.getElementById('cookieDecline').onclick=function(){choose('declined');};
   }catch(e){}
 })();
+
+// Adsterra banner (300x250) on tool/article pages; index.html has it inline
+(function(){
+  try{
+    if(document.querySelector('script[src*="6018c06a0edfbe2b57ab1e3d3aebad97"]'))return;
+    var footer=document.querySelector('footer');
+    var wrap=document.createElement('div');
+    wrap.className='adsterra-banner';
+    wrap.style.cssText='text-align:center;margin:24px auto;max-width:100%;overflow:hidden';
+    window.atOptions={'key':'6018c06a0edfbe2b57ab1e3d3aebad97','format':'iframe','height':250,'width':300,'params':{}};
+    var sc=document.createElement('script');
+    sc.type='text/javascript';sc.src='https://bauval.org/22/6018c06a0edfbe2b57ab1e3d3aebad97';
+    wrap.appendChild(sc);
+    if(footer&&footer.parentNode)footer.parentNode.insertBefore(wrap,footer);
+    else document.body.appendChild(wrap);
+  }catch(e){}
+})();
